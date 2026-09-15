@@ -1,0 +1,18 @@
+{
+  "name": "AI Wardrobe — 보유 의류 기반 코디",
+  "short_name": "Wardrobe",
+  "description": "보유한 옷을 기록하고 다시 조합하는 로컬 우선 AI 옷장",
+  "lang": "ko",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#191a19",
+  "theme_color": "#191a19",
+  "icons": [
+    {
+      "src": "/assets/wardrobe-app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
