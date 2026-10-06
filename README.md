@@ -2,7 +2,18 @@
 
 > 보유한 옷을 기록하고, 실제 소유 데이터 안에서 코디를 조합하며, 쇼핑 전에 중복을 확인하는 모바일 우선 AI 옷장
 
-이 저장소는 개인용으로 시작한 프로젝트를 포트폴리오 공개 기준에 맞게 다시 구성한 버전입니다. 특정 사용자의 이름·관계·신체 정보·사진·접속 코드는 포함하지 않으며, 새 Git 이력에서 시작합니다.
+![JavaScript](https://img.shields.io/badge/JavaScript-ES2022-f7df1e?logo=javascript&logoColor=black)
+![IndexedDB](https://img.shields.io/badge/Storage-IndexedDB-4479a1)
+![Vercel](https://img.shields.io/badge/Serverless-Vercel-black?logo=vercel)
+![OpenAI](https://img.shields.io/badge/AI-OpenAI_Responses_API-412991?logo=openai)
+![PWA](https://img.shields.io/badge/PWA-Mobile_First-5a0fc8)
+
+| 한눈에 보기 | 내용 |
+| --- | --- |
+| 역할 | 개인 프로젝트: 문제 정의, 데이터 설계, 프런트엔드 구현, 서버리스 연동, 배포 |
+| 기술 | Vanilla JavaScript, IndexedDB, Vercel Serverless Functions, OpenAI Responses API, PWA |
+| 핵심 구현 | 보유 의류 기반 추천 제한, 로컬 우선 저장, 검토 가능한 AI 응답, AI 비용 제어 |
+| 단계 | 개인 사용 중 · 포트폴리오 공개본 운영 |
 
 ## 해결하려는 문제
 
@@ -56,9 +67,6 @@ npm run build
 - 빈 상태·오류·접근 제어·비용 제한을 포함한 운영 관점 구현
 - 모바일 화면에서 입력부터 기록과 재사용까지 이어지는 UX 설계
 
-## 공개본 개인정보 원칙
+## 공개 범위
 
-- 실제 사용자의 이름, 관계 표현, 신체 수치와 개인 사진을 포함하지 않습니다.
-- 비밀키와 접속 코드는 저장소나 빌드 결과에 포함하지 않습니다.
-- `dist/`는 커밋하지 않고 소스에서 다시 생성합니다.
-- 원본 개인용 저장소와 커밋 이력을 공유하지 않습니다.
+이 저장소는 포트폴리오 공개용으로 다시 구성한 코드이며, 실제 사용자의 사진·이름·신체 정보와 운영 비밀 키는 포함하지 않습니다. 빌드 결과(`dist/`)는 커밋하지 않고 소스에서 다시 생성합니다.
