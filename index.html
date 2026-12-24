@@ -3,289 +3,612 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#191a19" />
+  <meta name="theme-color" content="#FFFFFF" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Wardrobe" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="AI Wardrobe" />
   <title>AI Wardrobe — 보유 의류 기반 코디</title>
-  <meta name="description" content="옷을 기록하고 다시 발견하며, 쇼핑 전에 보유 의류와 비교하는 로컬 우선 AI 옷장." />
+  <meta name="description" content="이미 가진 옷으로 오늘의 코디를 찾고, 오래 안 입은 옷을 다시 꺼내며, 쇼핑 전에 옷장과 비교하는 로컬 우선 AI 옷장." />
   <meta property="og:title" content="AI Wardrobe" />
-  <meta property="og:description" content="보유한 옷 안에서 코디를 설계하는 디지털 옷장" />
+  <meta property="og:description" content="이미 가진 옷으로 오늘의 코디를 찾는 로컬 우선 디지털 옷장" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="/assets/og.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="AI Wardrobe" />
-  <meta name="twitter:description" content="보유한 옷 안에서 코디를 설계하는 디지털 옷장" />
+  <meta name="twitter:description" content="이미 가진 옷으로 오늘의 코디를 찾는 로컬 우선 디지털 옷장" />
   <meta name="twitter:image" content="/assets/og.jpg" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="icon" href="/assets/wardrobe-app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="/assets/wardrobe-app-icon.png" />
+  <link rel="preload" href="assets/fonts/Pretendard-Regular.subset.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/Pretendard-SemiBold.subset.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/Pretendard-Bold.subset.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main class="stage">
-    <aside class="art-note" aria-label="디자인 콘셉트">
-      <div class="monogram">AI<span>.</span></div>
-      <p class="eyebrow">LOCAL-FIRST WARDROBE · 2026</p>
-      <h1>보유한 옷을<br />다시 쓰게 만드는 옷장</h1>
-      <p class="concept-copy">옻칠처럼 깊은 먹빛 위에, 자개가 빛을 받을 때만 드러나는 색을 얹었습니다. 매일 쓰는 화면은 조용하고, 선택의 순간만 은은하게 빛납니다.</p>
-      <div class="material-row" aria-hidden="true">
-        <span class="swatch ink"></span><span class="swatch ivory"></span><span class="swatch nacre"></span>
-      </div>
-      <p class="hint">화면 아래 탭을 눌러 둘러보세요</p>
-    </aside>
-
-    <section class="phone-shell" aria-label="AI Wardrobe 앱 프로토타입">
-      <div class="phone" id="app">
-        <div class="status-bar" aria-hidden="true">
-          <span>9:41</span>
-          <div class="dynamic-island"></div>
-          <div class="status-icons"><span class="signal">▮▮▮</span><span>⌁</span><span class="battery"></span></div>
+  <main class="stage desktop-stage">
+    <div class="stage-inner">
+      <aside class="art-note" aria-label="서비스 소개">
+        <div class="desktop-brand">
+          <div class="wordmark">AI Wardrobe</div>
+          <span id="desktopSwatches" class="desktop-label">예시 옷장</span>
         </div>
+        <h1 class="desktop-headline">
+          <span class="headline-line">이미 가진 옷으로</span>
+          <span class="headline-line">오늘의 코디를 찾아요</span>
+        </h1>
+        <div class="desktop-looks" role="group" aria-labelledby="desktopSwatches">
+          <img src="demo/item-46.jpg" alt="네이비 브이넥 원피스" />
+          <img src="demo/item-67.jpg" alt="크림 싱글 재킷" />
+          <img src="demo/item-83.jpg" alt="검정 뉴스보이 캡" />
+          <img src="demo/item-03.jpg" alt="하늘색 프린트 티셔츠" />
+          <img src="demo/item-22.jpg" alt="카키 플리츠 스커트" />
+        </div>
+        <p class="concept-copy">잊고 있던 옷을 다시 꺼내고, 새 옷을 사기 전에 내 옷과 비교해 보세요.</p>
+        <p class="desktop-guide" id="desktopGuide">예시 옷장에 담긴 옷으로 코디를 시작해 보세요.</p>
+      </aside>
 
-        <header class="app-header">
-          <button class="wordmark" data-go="home" aria-label="홈으로 이동">AI <em>Wardrobe<span>.</span></em></button>
-          <div class="header-actions">
-            <button class="icon-button" id="searchButton" aria-label="검색">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
-            </button>
-            <button class="icon-button" id="moreButton" aria-label="더 보기">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg>
-            </button>
+      <section class="phone-shell device-frame" aria-label="AI Wardrobe 앱">
+        <div class="phone device-screen" id="app">
+          <header class="app-header">
+            <button class="wordmark" type="button" data-go="home" aria-label="홈으로 이동">AI Wardrobe</button>
+            <div class="header-actions">
+              <button class="header-add-btn" id="headerAddBtn" type="button" aria-label="옷 추가">
+                <span aria-hidden="true">＋</span>
+                <span class="add-label-full">옷 추가</span>
+                <span class="add-label-short">추가</span>
+              </button>
+              <button class="icon-button" id="moreButton" type="button" aria-label="더보기">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="5" cy="12" r="1.4"></circle>
+                  <circle cx="12" cy="12" r="1.4"></circle>
+                  <circle cx="19" cy="12" r="1.4"></circle>
+                </svg>
+              </button>
+            </div>
+          </header>
+
+          <div class="demo-banner" id="demoBanner" hidden>
+            <span class="demo-banner-label">
+              <i class="demo-dot" aria-hidden="true"></i>
+              <span id="demoBannerCount">예시 옷장 · 12벌</span>
+            </span>
+            <button class="demo-banner-action" id="switchWorkspaceBtn" type="button">내 옷장으로 →</button>
           </div>
-        </header>
 
-        <div class="page-scroll" id="pageScroll">
-          <section class="page active" data-page="home">
-            <div class="hero-intro reveal">
-              <p class="date-label" id="todayLabel">8월 15일 · 늦여름</p>
-              <h2>오늘은 무엇을<br />입을까요?</h2>
-              <p id="homeFitHint">나의 비율과 옷장 안의 조합을 함께 살펴봤어요.</p>
-            </div>
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-            <article class="daily-look reveal delay-1">
-              <div class="look-visual" id="homeLookVisual" aria-label="오늘의 코디 이미지">
-                <div class="garment" id="homeGarmentOne" hidden></div>
-                <div class="garment" id="homeGarmentTwo" hidden></div>
-                <div class="garment" id="homeGarmentThree" hidden></div>
-              </div>
-              <div class="look-body">
-                <div>
-                  <p class="card-kicker">TODAY'S EDIT</p>
-                  <h3 id="homeOutfitTitle">오늘의 조합</h3>
-                  <p id="homeOutfitReason">보유 중인 옷만으로 골랐어요.</p>
+          <div class="page-scroll" id="pageScroll">
+            <!-- HOME -->
+            <section class="page active" data-page="home">
+              <div id="homeActiveContent">
+                <header class="home-section-head">
+                  <h2>오늘의 조합</h2>
+                  <div class="look-meta">
+                    <span id="todayLabel"></span>
+                    <span id="homeLookMeta"></span>
+                  </div>
+                </header>
+
+                <article class="lookbook-hero" id="homeLookCard">
+                  <div class="lookbook-stage" id="homeLookGrid" aria-label="오늘의 조합 사진"></div>
+                  <div class="lookbook-caption" id="homeLookCaption">
+                    <div class="lookbook-index-col">
+                      <span class="lookbook-index" id="homeLookIndex">01</span>
+                    </div>
+                    <div class="lookbook-text-col">
+                      <h3 class="lookbook-title" id="homeOutfitTitle">오늘의 조합</h3>
+                      <p class="lookbook-description" id="homeOutfitReason">보유 중인 옷만으로 골랐어요.</p>
+                    </div>
+                  </div>
+                </article>
+
+                <div class="lookbook-cta-row home-cta-row">
+                  <button class="btn-secondary" id="homeLookDetail" type="button">코디 자세히</button>
+                  <button class="btn-primary" id="homeWearOutfit" type="button">오늘 입음</button>
                 </div>
-                <button class="round-arrow" id="homeWearOutfit" aria-label="오늘 입음 기록">↗</button>
-              </div>
-            </article>
 
-            <section class="quick-actions reveal delay-1" aria-label="빠른 작업">
-              <button id="homeAdd"><span>＋</span><b>옷 추가</b><small>사진으로 바로 등록</small></button>
-              <button id="homeOutfits"><span>↗</span><b>코디 보기</b><small>오늘의 세 가지 제안</small></button>
-              <button id="homeShopping"><span>⌕</span><b>쇼핑 비교</b><small>사기 전 한 번 더</small></button>
-            </section>
+                <section class="quick-actions" aria-label="빠른 작업">
+                  <button class="quick-action" id="homeAdd" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                    <span>옷 추가</span>
+                  </button>
+                  <button class="quick-action" id="homeComposer" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a2 2 0 0 0-2 2c0 .9.5 1.5 1.3 1.9L12 8.2v1.3L4 14.5V19h16v-4.5L12 9.5"></path></svg>
+                    <span>직접 코디</span>
+                  </button>
+                  <button class="quick-action" id="homeShopping" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 11H6L5 8ZM9 8V6a3 3 0 0 1 6 0v2"></path></svg>
+                    <span>쇼핑 비교</span>
+                  </button>
+                </section>
 
-            <section class="section-block reveal delay-2">
-              <div class="section-heading">
-                <div><p class="eyebrow">REDISCOVERY</p><h3>오랜만에 꺼내볼 옷</h3></div>
-                <button data-go="closet">전체 보기</button>
+                <section class="section-block" id="homeRediscoverySection">
+                  <div class="section-heading">
+                    <h3>다시 꺼내 볼 옷</h3>
+                  </div>
+                  <div class="rediscovery-card" id="homeRediscovery">
+                    <div class="rediscovery-photo photo-frame" id="homeRediscoveryPhoto"></div>
+                    <div class="rediscovery-copy">
+                      <p class="rediscovery-stat" id="homeRediscoveryStat"><strong class="editorial-num">42</strong>일 만에 다시</p>
+                      <h4 id="homeRediscoveryName">카키 플리츠 스커트</h4>
+                      <button class="text-link" id="homeRediscoveryAction" type="button">이 옷으로 코디 →</button>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="section-block" id="homeRecentSection">
+                  <div class="section-heading">
+                    <h3>최근 추가</h3>
+                    <button class="text-link muted-link" type="button" data-go="closet">전체 보기</button>
+                  </div>
+                  <div class="recent-rail" id="homeRecentGrid"></div>
+                </section>
+
+                <section class="archive-stats" id="homeStatsSection" aria-label="옷장 요약">
+                  <div class="stats-row">
+                    <div><strong id="homeClothingCount">0벌</strong><span>등록한 옷</span></div>
+                    <div><strong id="homeOutfitCount">0개</strong><span>저장한 코디</span></div>
+                    <div><strong id="homeWearCount">0일</strong><span>이번 달 착용일</span></div>
+                  </div>
+                </section>
               </div>
-              <div class="rediscovery-card" id="homeRediscovery">
-                <div class="item-photo" id="homeRediscoveryPhoto"></div>
-                <div class="rediscovery-copy">
-                  <span class="season-chip" id="homeRediscoverySeason">YOUR WARDROBE</span>
-                  <h4 id="homeRediscoveryName">아직 꺼내볼 옷이 없어요</h4>
-                  <p id="homeRediscoveryText">첫 번째 옷을 등록하면, 다시 발견할 순간을 찾아드릴게요.</p>
-                  <button class="text-action" id="homeRediscoveryAction">옷 등록하기 <span>→</span></button>
+
+              <div class="empty-state-panel" id="homeEmptyState" hidden>
+                <span class="meta-label" id="todayLabelEmpty"></span>
+                <svg class="empty-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6a2 2 0 1 1 2 2v2L2 16v2h20v-2l-10-6"/></svg>
+                <h2>첫 옷을 등록해 보세요</h2>
+                <p>자주 입는 상의와 하의를 한 벌씩 등록하면<br />두 옷으로 코디를 제안해 드려요.</p>
+                <div class="empty-cta-stack">
+                  <button class="btn-primary" id="emptyHomeAdd" type="button">옷 추가</button>
+                  <button class="btn-secondary" id="emptyHomeDemo" type="button">예시 옷장 둘러보기</button>
                 </div>
               </div>
             </section>
 
-            <section class="section-block home-recent reveal delay-3">
-              <div class="section-heading"><div><p class="eyebrow">JUST ADDED</p><h3>최근 옷장에 넣은 옷</h3></div><button data-go="closet">옷장 열기</button></div>
-              <div class="recent-rail" id="homeRecentGrid"></div>
-            </section>
+            <!-- CLOSET -->
+            <section class="page" data-page="closet">
+              <header class="page-head">
+                <div class="title-row">
+                  <h2>옷장</h2>
+                  <span class="count-badge" id="itemCount">0벌</span>
+                </div>
+              </header>
 
-            <section class="archive-stats reveal delay-3">
-              <p class="eyebrow">THE ARCHIVE</p>
-              <div class="stats-row">
-                <div><strong id="homeClothingCount">0</strong><span>옷</span></div>
-                <div><strong id="homeOutfitCount">0</strong><span>코디</span></div>
-                <div><strong id="homeWearCount">0</strong><span>이번 달 착용</span></div>
+              <div class="search-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+                <input id="closetSearch" type="search" placeholder="옷 이름, 색상, 메모 검색" aria-label="옷장 검색" />
+                <button class="search-clear" id="clearSearchBtn" type="button" aria-label="검색어 지우기" hidden>×</button>
+              </div>
+
+              <div class="chips" id="categoryChips" role="group" aria-label="카테고리">
+                <button class="choice-chip active" type="button" data-filter="all" aria-pressed="true">전체</button>
+                <button class="choice-chip" type="button" data-filter="top" aria-pressed="false">상의</button>
+                <button class="choice-chip" type="button" data-filter="bottom" aria-pressed="false">하의</button>
+                <button class="choice-chip" type="button" data-filter="dress" aria-pressed="false">원피스</button>
+                <button class="choice-chip" type="button" data-filter="outer" aria-pressed="false">아우터</button>
+                <button class="choice-chip" type="button" data-filter="acc" aria-pressed="false">잡화</button>
+              </div>
+
+              <div class="sort-row">
+                <span class="meta-label" id="closetResultCount">0벌</span>
+                <div class="sort-controls">
+                  <button id="sortButton" class="inline-ctrl" type="button">최근 등록순 ▾</button>
+                  <button id="filterButton" class="inline-ctrl" type="button">필터</button>
+                </div>
+              </div>
+
+              <div class="closet-grid" id="closetGrid"></div>
+
+              <div class="empty-result" id="emptyResult" hidden>
+                <p id="emptyResultText">조건에 맞는 옷이 없어요.</p>
+                <button class="text-link" id="resetClosetQuery" type="button">검색·필터 지우기 →</button>
               </div>
             </section>
-          </section>
 
-          <section class="page" data-page="closet">
-            <div class="page-title reveal">
-              <p class="eyebrow">MY ARCHIVE</p>
-              <h2>옷장</h2>
-              <p><span id="itemCount">0</span>개의 옷</p>
-            </div>
-            <div class="search-field reveal delay-1">
-              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
-              <input id="closetSearch" placeholder="브랜드, 색상, 메모 검색" aria-label="옷장 검색" />
-            </div>
-            <div class="chips reveal delay-1" id="categoryChips">
-              <button class="chip active" data-filter="all">전체</button>
-              <button class="chip" data-filter="top">상의</button>
-              <button class="chip" data-filter="bottom">하의</button>
-              <button class="chip" data-filter="dress">원피스</button>
-              <button class="chip" data-filter="outer">아우터</button>
-              <button class="chip" data-filter="acc">가방·신발</button>
-            </div>
-            <div class="sort-row reveal delay-2"><button id="sortButton" class="sort-button">최근 등록순 ↓</button><button id="filterButton">필터 <span class="filter-dot" hidden></span></button></div>
-            <div class="closet-grid reveal delay-2" id="closetGrid"></div>
-            <p class="empty-result" id="emptyResult">조건에 맞는 옷이 없어요.</p>
-          </section>
+            <!-- OUTFITS -->
+            <section class="page" data-page="outfits">
+              <header class="page-head">
+                <div class="title-row">
+                  <h2>오늘의 제안</h2>
+                  <span class="meta-label" id="outfitStepIndicator"></span>
+                </div>
+              </header>
 
-          <section class="page" data-page="outfits">
-            <div class="page-title reveal">
-              <p class="eyebrow">CURATED FOR TODAY</p>
-              <h2>오늘의 제안</h2>
-              <p>정답 대신, 세 가지 가능성을 골랐어요.</p>
-            </div>
-            <div class="chips occasion-chips reveal delay-1">
-              <button class="chip active">출근</button><button class="chip">데이트</button><button class="chip">일상</button><button class="chip">격식</button>
-            </div>
-            <button class="outline-action reveal delay-1" id="openOutfitComposer">내 옷으로 직접 코디 만들기 <span>＋</span></button>
-            <button class="assistant-action reveal delay-1" id="openWardrobeChat"><span>AI</span><span><b>옷장 코디 어시스턴트</b><small>보유 중인 옷만 펼쳐보고 답해요</small></span><em>→</em></button>
-            <article class="outfit-feature reveal delay-2" id="featuredOutfit">
-              <div class="outfit-number">01</div>
-              <div class="outfit-canvas"><p class="outfit-visual-label" id="outfitVisualLabel">MY WARDROBE · VIRTUAL LOOK</p>
-                <div class="floating-item a" hidden></div><div class="floating-item b" hidden></div><div class="floating-item c" hidden></div>
+              <div class="chips occasion-chips" role="group" aria-label="상황 선택">
+                <button class="choice-chip active" type="button" data-occasion="출근" aria-pressed="true">출근</button>
+                <button class="choice-chip" type="button" data-occasion="데이트" aria-pressed="false">데이트</button>
+                <button class="choice-chip" type="button" data-occasion="일상" aria-pressed="false">일상</button>
+                <button class="choice-chip" type="button" data-occasion="격식" aria-pressed="false">격식</button>
               </div>
-              <div class="outfit-info"><div><h3 id="outfitTitle">코디할 옷을 두 벌 이상 추가해 주세요</h3><p id="outfitReason">추천은 현재 보유 중인 옷만으로 만들어요.</p><p class="outfit-reference-hint" id="outfitReferenceHint" hidden></p></div><button class="save-look" id="saveOutfit">저장</button></div>
-              <div class="outfit-feedback" aria-label="추천 피드백"><button id="likeOutfit">좋아요</button><button id="dislikeOutfit">별로예요</button><button id="wearOutfit">오늘 입음</button><button id="nextOutfit">다른 조합</button></div>
-            </article>
-            <div id="outfitRows"></div>
-          </section>
 
-          <section class="page" data-page="shopping">
-            <div class="page-title reveal">
-              <p class="eyebrow">A QUIET SECOND LOOK</p>
-              <h2>쇼핑 노트</h2>
-              <p>사기 전에, 지금의 옷장과 천천히 비교해요.</p>
-            </div>
-            <button class="import-card reveal delay-1" id="importProduct">
-              <span class="nacre-orb">＋</span>
-              <span><b>고민 중인 옷 가져오기</b><small>사진, 캡처 또는 링크</small></span>
-              <span>→</span>
-            </button>
-            <p class="section-label reveal delay-2">최근의 고민</p>
-            <article class="shopping-card reveal delay-2" id="shoppingCard">
-              <div class="shopping-image" id="shoppingImage"><span class="candidate-tag" id="candidateTag" hidden>고민 중</span><span class="empty-product-mark" id="shoppingEmptyMark">⟡</span></div>
-              <div class="shopping-copy">
-                <div><small id="shoppingMeta">YOUR NEXT CONSIDERATION</small><h3 id="shoppingName">아직 가져온 쇼핑 후보가 없어요</h3></div>
-                <div class="verdict"><span id="shoppingVerdictTitle">사기 전 옷장과 비교해요</span><p id="shoppingVerdictCopy">사진이나 링크를 가져오면, 지금 가진 옷을 기준으로만 비교해드릴게요.</p></div>
-                <div class="decision-buttons"><button data-decision="살래요" hidden>살래요</button><button data-decision="고민 중" hidden>좀 더 고민</button><button data-decision="안 살래요" hidden>안 살래요</button></div>
+              <div class="focus-pill" id="outfitFocusPill" hidden>
+                <span id="outfitFocusText"></span>
+                <button type="button" id="clearOutfitFocus" aria-label="기준 옷 해제">해제</button>
               </div>
-            </article>
-            <div class="evidence-grid reveal delay-3" id="shoppingEvidence" hidden>
-              <div><span>중복</span><strong id="shoppingDuplicateCount">—</strong><small id="shoppingDuplicateText">상품을 가져오면 비교해요</small></div>
-              <div><span>조합 단서</span><strong id="shoppingOutfitCount">—</strong><small>보유 옷 수를 기준으로 계산</small></div>
-              <div><span>새로움</span><strong id="shoppingNovelty">—</strong><small id="shoppingNoveltyText">입력한 정보 기준의 참고값</small></div>
-            </div>
-            <section class="shopping-related reveal delay-3" hidden><div class="section-heading"><div><p class="eyebrow">IN YOUR WARDROBE</p><h3>비슷한 옷과 비교</h3></div><button id="openShoppingCompare">자세히 보기</button></div><div class="similar-rail" id="shoppingSimilar"></div></section>
-          </section>
 
-          <section class="page" data-page="record">
-            <div class="page-title reveal">
-              <p class="eyebrow">PRIVATE NOTES</p>
-              <h2>기록</h2>
-              <p>취향은 숫자보다, 반복된 선택으로 남아요.</p>
-            </div>
-            <article class="profile-card reveal delay-1">
-              <div><p class="eyebrow">DEMO STYLE PROFILE</p><h3 id="profileMeasurements">165cm · 55kg</h3><p><b id="profileSilhouette">균형 잡힌 비율</b><span id="profilePreference">편안하고 단정한 실루엣</span></p></div>
-              <button id="openStyleProfile">기준 수정 <span>→</span></button>
-            </article>
-            <article class="taste-card reveal delay-1">
-              <div class="nacre-line"></div>
-              <p class="card-kicker">MY STYLE NOTES</p>
-              <blockquote id="tasteProfileSummary">“좋아하는 옷의 분위기를 알려주면,<br />다음 코디의 기준으로 기억해요.”</blockquote>
-              <div class="palette-dots"><span></span><span></span><span></span><span></span></div>
-            </article>
-            <div class="record-list reveal delay-2">
-              <button data-record-view="wear"><span>착용 기록</span><small id="recordWearCount">이번 달 0회</small><b>→</b></button>
-              <button data-record-view="favorites"><span>즐겨찾기</span><small id="favoriteCount">옷 0개 · 코디 0개</small><b>→</b></button>
-              <button data-record-view="archive"><span>보관과 정리</span><small id="archiveCount">정리 후보 0개</small><b>→</b></button>
-              <button id="openDataSettings"><span>백업 및 개인정보</span><small>이 기기에만 저장</small><b>→</b></button>
-            </div>
-            <p class="maker-note reveal delay-3">개인 데이터는 기기에, 추천은 보유한 옷 안에서.</p>
-          </section>
-        </div>
+              <article class="lookbook-hero" id="featuredOutfit">
+                <div class="lookbook-stage" id="outfitLookGrid" aria-label="추천 코디 사진"></div>
+                <div class="lookbook-caption" id="outfitLookCaption">
+                  <div class="lookbook-index-col">
+                    <span class="lookbook-index" id="outfitLookIndex">01</span>
+                  </div>
+                  <div class="lookbook-text-col">
+                    <h3 class="lookbook-title" id="outfitTitle">코디할 옷을 추가해 주세요</h3>
+                    <p class="lookbook-description" id="outfitReason">추천은 현재 보유 중인 옷만으로 만들어요.</p>
+                  </div>
+                </div>
+              </article>
 
-        <button class="add-button" id="addButton" aria-label="새 옷 추가"><span></span><span></span></button>
+              <div class="lookbook-cta-row outfits-cta-row" id="outfitPrimaryActions">
+                <button class="btn-primary" id="saveOutfit" type="button">코디 저장</button>
+                <button class="btn-secondary" id="nextOutfit" type="button">다른 조합</button>
+              </div>
 
-        <nav class="tab-bar" aria-label="주 메뉴">
-          <button class="tab active" data-tab="home"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20H4z"></path></svg><span>홈</span></button>
-          <button class="tab" data-tab="closet"><svg viewBox="0 0 24 24"><path d="M6 5h12v15H6zM9 5V3h6v2M12 5v15"></path></svg><span>옷장</span></button>
-          <button class="tab" data-tab="outfits"><svg viewBox="0 0 24 24"><path d="M12 4c-1.5 0-2.5 1-2.5 2.2 0 1 .6 1.7 1.5 2.1v1.2L4 14v5h16v-5l-7-4.5V8.3c.9-.4 1.5-1.1 1.5-2.1C14.5 5 13.5 4 12 4Z"></path></svg><span>코디</span></button>
-          <button class="tab" data-tab="shopping"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 9V6a3 3 0 0 1 6 0v3"></path></svg><span>쇼핑</span></button>
-          <button class="tab" data-tab="record"><svg viewBox="0 0 24 24"><path d="M6 4h12v16H6zM9 8h6M9 12h6M9 16h4"></path></svg><span>기록</span></button>
-        </nav>
+              <div class="outfit-feedback" id="outfitFeedbackRow" aria-label="추천 피드백">
+                <button id="wearOutfit" type="button">오늘 입음</button>
+                <button id="likeOutfit" type="button">좋아요</button>
+                <button id="dislikeOutfit" type="button">별로예요</button>
+              </div>
 
-        <div class="toast" id="toast" role="status"></div>
+              <section class="section-block" id="savedOutfitsSection">
+                <div class="section-heading">
+                  <h3>저장한 코디</h3>
+                  <button class="text-link" id="openOutfitComposer" type="button">＋ 직접 만들기</button>
+                </div>
+                <div class="saved-outfits-grid" id="savedOutfitsGrid"></div>
+                <p class="section-empty-note" id="savedOutfitsEmpty" hidden>마음에 드는 조합을 저장해 보세요.</p>
+                <button class="text-link muted-link saved-more-btn" id="openAllSavedOutfits" type="button" hidden>저장한 코디 모두 보기 →</button>
+              </section>
 
-        <div class="sheet-backdrop" id="sheetBackdrop" hidden>
-          <section class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-            <div class="sheet-handle"></div>
-            <div class="sheet-heading"><div><p class="eyebrow">NEW ARCHIVE</p><h2 id="sheetTitle">옷 추가</h2></div><button id="closeSheet" aria-label="닫기">×</button></div>
-            <button class="camera-area" id="cameraArea" type="button">
-              <span class="nacre-orb">＋</span><b>사진을 선택해 주세요</b><small>카메라 또는 사진 보관함</small>
-            </button>
-            <input id="clothingPhotoInput" class="visually-hidden" type="file" accept="image/*" />
-            <div class="ai-tag-panel" id="aiTagPanel" hidden aria-live="polite"></div>
-            <button class="analyze-tags" id="analyzeTags" type="button" disabled>AI가 사진에서 태그 제안하기 <span>↗</span></button>
-            <label class="field"><span>이름</span><input id="newItemName" maxlength="30" placeholder="예: 검은색 니트" /></label>
-            <div class="category-picker"><p>카테고리</p><div class="chips"><button class="chip active" data-category="top">상의</button><button class="chip" data-category="bottom">하의</button><button class="chip" data-category="dress">원피스</button><button class="chip" data-category="outer">아우터</button><button class="chip" data-category="acc">가방·신발</button></div></div>
-            <div class="compact-fields">
-              <div class="field color-field"><span>대표 색상</span><div class="color-picker" id="colorPicker" role="listbox" aria-label="대표 색상"></div><select id="newItemColor" class="visually-hidden"><option>하얀색</option><option>아이보리</option><option>크림</option><option>블랙</option><option>회색</option><option>차콜</option><option>백멜란지</option><option>네이비</option><option>블루</option><option>스카이블루</option><option>코발트</option><option>민트</option><option>그린</option><option>카키</option><option>베이지</option><option>브라운</option><option>카멜</option><option>노랑</option><option>주황</option><option>빨강</option><option>버건디</option><option>핑크</option><option>라벤더</option><option>보라</option><option>실버</option></select></div>
-              <label class="field"><span>계절</span><select id="newItemSeason"><option>사계절</option><option>봄</option><option>여름</option><option>가을</option><option>겨울</option></select></label>
-            </div>
-            <label class="field"><span>메모 <small>선택</small></span><textarea id="newItemMemo" maxlength="240" rows="3" placeholder="소재, 핏, 자주 입는 이유 등을 적어두세요."></textarea></label>
-            <div class="sheet-actions"><button class="secondary-button" id="saveAndAdd" disabled>저장하고 하나 더</button><button class="primary-button" id="saveNewItem" disabled>옷장에 저장</button></div>
-          </section>
-        </div>
+              <section class="section-block">
+                <button class="assistant-card" id="openWardrobeChat" type="button">
+                  <div class="assistant-card-body">
+                    <strong>옷장 어시스턴트</strong>
+                    <span class="assistant-sub" id="assistantCardHint">내 옷으로 어떤 조합을 만들 수 있을까요?</span>
+                  </div>
+                  <span class="assistant-arrow" aria-hidden="true">→</span>
+                </button>
+              </section>
+            </section>
 
-        <div class="detail-overlay" id="detailOverlay" hidden>
-          <section class="detail-page">
-            <button class="detail-close" id="detailClose">← <span>옷장</span></button>
-            <div class="detail-photo" id="detailPhoto"></div>
-            <div class="detail-content"><p class="eyebrow">ARCHIVE NO. <span id="detailNo">—</span></p><h2 id="detailName">옷 상세</h2><p id="detailMeta">등록한 옷의 기록을 확인할 수 있어요.</p><div class="detail-actions"><button id="detailWear">오늘 입음</button><button id="detailFavorite">♡ 즐겨찾기</button></div><button class="outline-action detail-edit-button" id="detailEdit">✎ 옷 정보 수정 <span>→</span></button><label class="field"><span>상태</span><select id="detailStatus"><option value="owned">보유 중</option><option value="laundry">세탁 중</option><option value="stored">보관 중</option><option value="candidate">정리 후보</option></select></label><div class="detail-note"><span>기록</span><p id="detailMemo">아직 남긴 기록이 없어요.</p></div><button class="danger-link" id="archiveItem">30일 휴지통으로 이동</button></div>
-          </section>
-        </div>
+            <!-- SHOPPING -->
+            <section class="page" data-page="shopping">
+              <header class="page-head">
+                <div class="title-row">
+                  <h2>쇼핑 노트</h2>
+                  <button class="text-link" id="importProduct" type="button">상품 가져오기</button>
+                </div>
+              </header>
 
-        <div class="sheet-backdrop" id="utilityBackdrop" hidden>
-          <section class="bottom-sheet utility-sheet" role="dialog" aria-modal="true" aria-labelledby="utilityTitle">
-            <div class="sheet-handle"></div>
-            <div class="sheet-heading"><div><p class="eyebrow" id="utilityEyebrow">SETTINGS</p><h2 id="utilityTitle">필터</h2></div><button id="closeUtility" aria-label="닫기">×</button></div>
-            <div id="utilityContent"></div>
-          </section>
-        </div>
+              <div id="shoppingActive" hidden>
+                <article class="shopping-candidate-card" id="shoppingCard">
+                  <div class="shopping-thumb photo-frame true-color" id="shoppingImage"></div>
+                  <div class="shopping-info">
+                    <span class="status-pill" id="candidateTag">● 고민 중</span>
+                    <h3 id="shoppingName">회색 재킷</h3>
+                    <p class="meta-label" id="shoppingCompareSummary"></p>
+                    <p class="meta-label" id="shoppingMeta" hidden></p>
+                    <a class="text-link shopping-link" id="shoppingUrlLink" href="#" target="_blank" rel="noopener noreferrer" hidden>원본 보기 →</a>
+                  </div>
+                </article>
 
-        <section class="access-overlay" id="accessOverlay" aria-labelledby="accessTitle">
-          <div class="welcome-mark">AI<span>.</span></div>
-          <div class="welcome-copy"><p class="eyebrow">PRIVATE ACCESS</p><h2 id="accessTitle">개인 데이터를 지키는<br />작은 옷장이에요.</h2><p>설정된 접속 코드를 입력하면 이 기기에서 편하게 이어서 쓸 수 있어요.</p></div>
-          <form class="access-form" id="accessForm">
-            <label for="accessCodeInput">접속 코드</label>
-            <div><input id="accessCodeInput" type="password" inputmode="text" autocomplete="current-password" minlength="8" maxlength="64" required placeholder="접속 코드를 입력해 주세요" /><button class="primary-button" type="submit">옷장 열기</button></div>
-            <p id="accessMessage" role="status"></p>
-          </form>
-        </section>
+                <section class="section-block shopping-compare-block">
+                  <div class="section-heading">
+                    <h3>내 옷장과 비교</h3>
+                    <span class="count-badge" id="shoppingCompareCount"></span>
+                  </div>
+                  <div class="compare-list" id="shoppingSimilar"></div>
+                  <p class="section-empty-note" id="shoppingNoSimilar" hidden>비슷한 종류나 색상의 보유 옷이 아직 없어요.</p>
+                </section>
 
-        <section class="welcome-overlay hidden" id="welcomeOverlay" aria-labelledby="welcomeTitle">
-          <div class="welcome-mark">AI<span>.</span></div>
-          <div class="welcome-copy"><p class="eyebrow">FIRST, A LITTLE ABOUT YOU</p><h2 id="welcomeTitle">어떤 옷을<br />가장 좋아하나요?</h2><p>선택한 취향은 이 기기에만 저장하고, AI 코디의 출발점으로 써요.</p></div>
-          <div class="onboarding-form">
-            <fieldset><legend>좋아하는 분위기 <small>여러 개 선택</small></legend><div class="taste-chips" data-taste-group="styles"><button type="button" data-taste="미니멀">미니멀</button><button type="button" data-taste="클래식">클래식</button><button type="button" data-taste="페미닌">페미닌</button><button type="button" data-taste="캐주얼">캐주얼</button><button type="button" data-taste="빈티지">빈티지</button><button type="button" data-taste="스트릿">스트릿</button></div></fieldset>
-            <fieldset><legend>자주 입는 옷</legend><div class="taste-chips" data-taste-group="staples"><button type="button" data-taste="셔츠·니트">셔츠·니트</button><button type="button" data-taste="데님·슬랙스">데님·슬랙스</button><button type="button" data-taste="원피스·스커트">원피스·스커트</button><button type="button" data-taste="재킷·아우터">재킷·아우터</button></div></fieldset>
-            <fieldset><legend>가장 중요한 기준</legend><div class="taste-chips" data-taste-group="priorities"><button type="button" data-taste="편안함">편안함</button><button type="button" data-taste="단정함">단정함</button><button type="button" data-taste="분위기">분위기</button><button type="button" data-taste="포인트">포인트</button></div></fieldset>
+                <section class="section-block">
+                  <div class="section-heading">
+                    <h3>구매 판단</h3>
+                    <span class="meta-label" id="shoppingRemindLabel" hidden></span>
+                  </div>
+                  <div class="segmented-control" role="group" aria-label="구매 판단">
+                    <button type="button" data-decision="살래요">살래요</button>
+                    <button type="button" data-decision="고민 중">좀 더 고민</button>
+                    <button type="button" data-decision="안 살래요">안 살래요</button>
+                  </div>
+                </section>
+              </div>
+
+              <div class="empty-state-panel" id="shoppingEmpty">
+                <svg class="empty-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8ZM9 10V6a3 3 0 0 1 6 0v4"/></svg>
+                <h3>살까 말까 고민되는 옷이 있나요?</h3>
+                <p>상품을 등록하고 내 옷장에 비슷한 옷이 있는지 확인해 보세요.</p>
+                <div class="empty-cta-stack">
+                  <button class="btn-primary" id="emptyImportProduct" type="button">상품 가져오기</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- RECORD -->
+            <section class="page" data-page="record">
+              <header class="page-head">
+                <div class="title-row">
+                  <h2>기록</h2>
+                  <span class="meta-label"><span id="recordYearLabel"></span>년 <span id="recordMonthEn"></span></span>
+                </div>
+              </header>
+
+              <section class="record-summary" aria-label="옷장 요약">
+                <div class="stats-row">
+                  <div><strong class="editorial-num" id="recordClothingCount">00</strong><span>등록한 옷</span></div>
+                  <div><strong class="editorial-num" id="recordSavedCount">00</strong><span>저장한 코디</span></div>
+                  <div><strong class="editorial-num" id="recordWearDays">00</strong><span id="recordWearMonthLabel">이번 달 착용일</span></div>
+                </div>
+              </section>
+
+              <section class="section-block">
+                <div class="section-heading">
+                  <h3>최근 착용 기록</h3>
+                  <button class="text-link muted-link" id="openAllWearLogs" type="button" hidden>전체 보기</button>
+                </div>
+                <div class="wear-log-list" id="recordRecentWears"></div>
+                <p class="section-empty-note" id="recordWearEmpty" hidden>옷이나 코디에서 ‘오늘 입음’을 누르면 여기에 쌓여요.</p>
+              </section>
+
+              <div class="record-list">
+                <button type="button" data-record-view="favorites">
+                  <span>즐겨찾기</span>
+                  <small id="favoriteCount">옷 0개 · 코디 0개</small>
+                  <b aria-hidden="true">→</b>
+                </button>
+                <button type="button" data-record-view="archive">
+                  <span>보관·정리</span>
+                  <small id="archiveCount">정리 후보 0개</small>
+                  <b aria-hidden="true">→</b>
+                </button>
+                <button type="button" id="openStyleProfile">
+                  <span>내 취향 설정</span>
+                  <small id="tasteSummaryShort">설정하기</small>
+                  <b aria-hidden="true">→</b>
+                </button>
+                <button type="button" id="openDataSettings">
+                  <span>데이터 관리</span>
+                  <small>이 기기에만 저장</small>
+                  <b aria-hidden="true">→</b>
+                </button>
+              </div>
+            </section>
           </div>
-          <button class="primary-button" id="openWardrobe">AI 취향 기준 만들기</button>
-        </section>
-      </div>
-    </section>
+
+          <nav class="tab-bar" aria-label="주 메뉴">
+            <button class="tab active" type="button" data-tab="home" aria-current="page">
+              <span class="tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20H4z"></path></svg></span>
+              <span>홈</span>
+            </button>
+            <button class="tab" type="button" data-tab="closet">
+              <span class="tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"></path><path class="tab-detail" d="M12 4v16M9.5 11v2M14.5 11v2"></path></svg></span>
+              <span>옷장</span>
+            </button>
+            <button class="tab" type="button" data-tab="outfits">
+              <span class="tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a2 2 0 0 0-2 2c0 .9.5 1.5 1.3 1.9L12 8.2v1.3L4 14.5V19h16v-4.5L12 9.5"></path></svg></span>
+              <span>코디</span>
+            </button>
+            <button class="tab" type="button" data-tab="shopping">
+              <span class="tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 11H6L5 8ZM9 8V6a3 3 0 0 1 6 0v2"></path></svg></span>
+              <span>쇼핑</span>
+            </button>
+            <button class="tab" type="button" data-tab="record">
+              <span class="tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6z"></path><path class="tab-detail" d="M9 8h6M9 12h6M9 16h4"></path></svg></span>
+              <span>기록</span>
+            </button>
+          </nav>
+
+          <!-- ADD GARMENT SHEET -->
+          <div class="sheet-backdrop" id="sheetBackdrop" hidden>
+            <section class="bottom-sheet add-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+              <div class="sheet-handle" aria-hidden="true"></div>
+              <div class="sheet-header">
+                <h2 id="sheetTitle">옷 추가</h2>
+                <button class="icon-close" id="closeSheet" type="button" aria-label="닫기">×</button>
+              </div>
+              <div class="sheet-body">
+                <div class="photo-upload-block">
+                  <button class="photo-preview-box" id="cameraArea" type="button" aria-label="옷 사진 선택 또는 확대">
+                    <span class="photo-placeholder-icon" aria-hidden="true">＋</span>
+                    <span class="photo-placeholder-text">사진</span>
+                  </button>
+                  <div class="photo-upload-controls">
+                    <span class="photo-upload-title">옷 사진 등록</span>
+                    <button class="surface-btn" id="pickPhotoBtn" type="button">사진 선택</button>
+                    <button class="ai-suggest-btn" id="analyzeTags" type="button" disabled>✧ AI 태그 제안</button>
+                    <p class="field-hint">태그 제안을 누르면 선택한 사진을 AI로 전송해요.</p>
+                  </div>
+                </div>
+                <input id="clothingPhotoInput" class="visually-hidden" type="file" accept="image/*" />
+                <div class="ai-tag-panel" id="aiTagPanel" hidden aria-live="polite"></div>
+
+                <label class="field">
+                  <span>옷 이름</span>
+                  <input class="form-input" id="newItemName" maxlength="30" placeholder="예: 검정 재킷" />
+                </label>
+
+                <div class="field">
+                  <span>카테고리</span>
+                  <div class="chips compact-chips" id="newItemCategoryChips">
+                    <button class="choice-chip active" type="button" data-category="top" aria-pressed="true">상의</button>
+                    <button class="choice-chip" type="button" data-category="bottom" aria-pressed="false">하의</button>
+                    <button class="choice-chip" type="button" data-category="dress" aria-pressed="false">원피스</button>
+                    <button class="choice-chip" type="button" data-category="outer" aria-pressed="false">아우터</button>
+                    <button class="choice-chip" type="button" data-category="acc" aria-pressed="false">잡화</button>
+                  </div>
+                </div>
+
+                <div class="field color-field">
+                  <div class="color-field-head">
+                    <span>대표 색상 · <strong id="selectedColorLabel">하얀색</strong></span>
+                    <button class="text-link muted-link" id="toggleAllColors" type="button" aria-expanded="false">전체 25색 ▾</button>
+                  </div>
+                  <div class="color-picker" id="colorPicker" role="listbox" aria-label="대표 색상"></div>
+                  <select id="newItemColor" class="visually-hidden">
+                    <option>하얀색</option><option>아이보리</option><option>크림</option><option>블랙</option><option>회색</option><option>차콜</option><option>네이비</option><option>블루</option><option>스카이블루</option><option>카키</option><option>베이지</option><option>브라운</option><option>그린</option><option>버건디</option><option>백멜란지</option><option>코발트</option><option>민트</option><option>카멜</option><option>노랑</option><option>주황</option><option>빨강</option><option>핑크</option><option>라벤더</option><option>보라</option><option>실버</option>
+                  </select>
+                </div>
+
+                <label class="field">
+                  <span>계절</span>
+                  <select class="form-input" id="newItemSeason">
+                    <option>사계절</option><option>봄</option><option>여름</option><option>가을</option><option>겨울</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>메모 <small>선택</small></span>
+                  <textarea class="form-textarea" id="newItemMemo" maxlength="240" rows="3" placeholder="소재, 핏, 자주 입는 이유 등을 적어두세요."></textarea>
+                </label>
+              </div>
+              <div class="sheet-footer add-sheet-footer">
+                <button class="btn-secondary" id="saveAndAdd" type="button" disabled>
+                  <span class="label-full">저장하고 하나 더</span>
+                  <span class="label-short">계속 추가</span>
+                </button>
+                <button class="btn-primary" id="saveNewItem" type="button" disabled>
+                  <span class="label-full">옷장에 저장</span>
+                  <span class="label-short">저장</span>
+                </button>
+              </div>
+            </section>
+          </div>
+
+          <!-- DETAIL OVERLAY -->
+          <div class="detail-overlay" id="detailOverlay" hidden>
+            <div class="detail-header">
+              <button class="detail-back" id="detailClose" type="button">← 옷장</button>
+              <button class="text-link" id="detailEdit" type="button">옷 정보 수정</button>
+            </div>
+            <div class="detail-page">
+              <div class="detail-photo photo-frame true-color" id="detailPhoto"></div>
+              <div class="detail-content">
+                <h2 id="detailName">옷 상세</h2>
+                <p class="meta-label" id="detailMeta">등록한 옷의 기록을 확인할 수 있어요.</p>
+                <div class="detail-actions">
+                  <button class="btn-primary" id="detailWear" type="button">오늘 입음</button>
+                  <button class="btn-secondary" id="detailFavorite" type="button">♡ 즐겨찾기</button>
+                </div>
+                <label class="field">
+                  <span>상태</span>
+                  <select class="form-input" id="detailStatus">
+                    <option value="owned">보유 중</option>
+                    <option value="laundry">세탁 중</option>
+                    <option value="stored">보관 중</option>
+                    <option value="candidate">정리 후보</option>
+                  </select>
+                </label>
+                <div class="detail-note">
+                  <span>메모 및 최근 착용</span>
+                  <p id="detailMemo">아직 남긴 기록이 없어요.</p>
+                  <p class="meta-label" id="detailLastWorn"></p>
+                </div>
+                <button class="danger-link" id="archiveItem" type="button">30일 휴지통으로 이동</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- UTILITY SHEET -->
+          <div class="sheet-backdrop" id="utilityBackdrop" hidden>
+            <section class="bottom-sheet utility-sheet" id="utilitySheet" role="dialog" aria-modal="true" aria-labelledby="utilityTitle">
+              <div class="sheet-handle" aria-hidden="true"></div>
+              <div class="sheet-header">
+                <h2 id="utilityTitle">설정</h2>
+                <button class="icon-close" id="closeUtility" type="button" aria-label="닫기">×</button>
+              </div>
+              <div class="sheet-body" id="utilityContent"></div>
+              <div class="sheet-footer" id="utilityFooter" hidden></div>
+            </section>
+          </div>
+
+          <!-- PHOTO ZOOM OVERLAY -->
+          <div class="sheet-backdrop photo-zoom-backdrop" id="photoZoomBackdrop" hidden>
+            <div class="photo-zoom-dialog" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+              <button class="icon-close photo-zoom-close" id="closePhotoZoom" type="button" aria-label="닫기">×</button>
+              <img id="photoZoomImg" alt="선택한 옷 사진" />
+            </div>
+          </div>
+
+          <!-- ACCESS GATE -->
+          <section class="access-overlay hidden" id="accessOverlay" aria-labelledby="accessTitle">
+            <div class="welcome-top">
+              <div class="wordmark">AI Wardrobe</div>
+            </div>
+            <div class="access-body">
+              <h2 id="accessTitle">내 옷장 열기</h2>
+              <p>설정한 접속 코드를 입력해 주세요.</p>
+              <form class="access-form" id="accessForm">
+                <label class="field">
+                  <span>접속 코드</span>
+                  <input class="form-input" id="accessCodeInput" type="password" inputmode="text" autocomplete="current-password" minlength="8" maxlength="64" required placeholder="접속 코드를 입력해 주세요" />
+                </label>
+                <button class="btn-primary" type="submit">옷장 열기</button>
+                <p class="access-message" id="accessMessage" role="status"></p>
+              </form>
+            </div>
+          </section>
+
+          <!-- ONBOARDING OVERLAY -->
+          <section class="welcome-overlay hidden" id="welcomeOverlay" aria-labelledby="welcomeTitle">
+            <header class="welcome-top">
+              <div class="wordmark">AI Wardrobe</div>
+            </header>
+            <div class="welcome-scroll">
+              <div class="welcome-copy">
+                <h2 class="welcome-title" id="welcomeTitle">내 옷으로 만드는<br /><em>오늘의 코디</em></h2>
+                <p>옷장 속 옷을 조합하고, 사려는 옷과 비교해 보세요.</p>
+              </div>
+              <div class="welcome-lookbook-grid">
+                <div class="photo-frame"><img src="demo/item-28.jpg" alt="진청 스트레이트 데님" decoding="async" /></div>
+                <div class="photo-frame"><img src="demo/item-11.jpg" alt="아이보리 포켓 셔츠" decoding="async" /></div>
+                <div class="photo-frame"><img src="demo/item-66.jpg" alt="검정 테일러드 재킷" decoding="async" /></div>
+              </div>
+              <div class="onboarding-form">
+                <fieldset>
+                  <legend>어떤 분위기를 좋아하세요? <small>선택</small></legend>
+                  <div class="taste-grid" data-taste-group="styles">
+                    <button type="button" aria-pressed="false" data-taste="미니멀">미니멀</button>
+                    <button type="button" aria-pressed="false" data-taste="클래식">클래식</button>
+                    <button type="button" aria-pressed="false" data-taste="페미닌">페미닌</button>
+                    <button type="button" aria-pressed="false" data-taste="캐주얼">캐주얼</button>
+                    <button type="button" aria-pressed="false" data-taste="빈티지">빈티지</button>
+                    <button type="button" aria-pressed="false" data-taste="스트릿">스트릿</button>
+                  </div>
+                </fieldset>
+                <details class="more-taste-details">
+                  <summary>취향 더 설정하기</summary>
+                  <div class="more-taste-body">
+                    <fieldset>
+                      <legend>자주 입는 옷</legend>
+                      <div class="taste-grid two-col" data-taste-group="staples">
+                        <button type="button" aria-pressed="false" data-taste="셔츠·니트">셔츠·니트</button>
+                        <button type="button" aria-pressed="false" data-taste="데님·슬랙스">데님·슬랙스</button>
+                        <button type="button" aria-pressed="false" data-taste="원피스·스커트">원피스·스커트</button>
+                        <button type="button" aria-pressed="false" data-taste="재킷·아우터">재킷·아우터</button>
+                      </div>
+                    </fieldset>
+                    <fieldset>
+                      <legend>가장 중요한 기준</legend>
+                      <div class="taste-grid two-col" data-taste-group="priorities">
+                        <button type="button" aria-pressed="false" data-taste="편안함">편안함</button>
+                        <button type="button" aria-pressed="false" data-taste="단정함">단정함</button>
+                        <button type="button" aria-pressed="false" data-taste="분위기">분위기</button>
+                        <button type="button" aria-pressed="false" data-taste="포인트">포인트</button>
+                      </div>
+                    </fieldset>
+                  </div>
+                </details>
+              </div>
+            </div>
+            <footer class="welcome-footer">
+              <button class="btn-primary" id="startDemoWardrobe" type="button">예시 옷장 12벌 둘러보기 →</button>
+              <button class="btn-secondary" id="openWardrobe" type="button">내 옷으로 시작하기</button>
+            </footer>
+          </section>
+        </div>
+      </section>
+    </div>
   </main>
   <script src="app.js"></script>
 </body>
